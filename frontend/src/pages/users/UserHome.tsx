@@ -1,15 +1,16 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card.tsx";
 import { Button} from "@/components/ui/button.tsx";
-import { Users, ShieldCheck, Clock, Activity } from "lucide-react";
+import { Users, ShieldCheck, Clock, Activity, type LucideIcon } from "lucide-react";
+import { getErrorMessage } from "@/utils/getErrorMessage";
 import { motion } from "framer-motion";
 import LoginBarChart from "@/components/shared/LoginBarChart.tsx"
-import useAuth from "@/auth/store"
+// import useAuth from "@/auth/store"
 import {useState} from "react";
 import type User from "@/models/User.ts";
 import {getCurrentUser} from "@/services/AuthService.ts";
 import toast from "react-hot-toast";
 
-function StatCard({ title, value, icon: Icon }: any) {
+function StatCard({ title, value, icon: Icon }: { title: string; value: string; icon: LucideIcon }) {
   return (
       <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -33,7 +34,7 @@ function StatCard({ title, value, icon: Icon }: any) {
 
 export default function UserHome() {
 
-  const user = useAuth(state => state.user);
+  // const user = useAuth(state => state.user);
   const [user1,setUser1] =useState<User | null >(null);
 
   const getUserData= async ()=>{
@@ -42,8 +43,8 @@ export default function UserHome() {
       toast.success("success");
 
       setUser1(user1);
-    } catch (error) {
-      toast.error("error" );
+    } catch (e) {
+      toast.error(getErrorMessage(e));
     }
   }
 

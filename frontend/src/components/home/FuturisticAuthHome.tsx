@@ -2,9 +2,14 @@
 import { motion } from "framer-motion";
 import { Button } from "../ui/button.tsx";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card.tsx";
-import { ShieldCheck, Fingerprint, Lock, Zap, Globe, Users } from "lucide-react";
+import { ShieldCheck, Fingerprint, Lock, Zap, Globe, Users, type LucideIcon } from "lucide-react";
+import { useNavigate } from "react-router";
+import useAuth from "@/auth/store.ts";
 
 function FuturisticAuthHome() {
+    const navigate = useNavigate();
+    const loggedIn = useAuth((state) => state.checkLogin());
+    const getStarted = () => navigate(loggedIn ? "/dashboard" : "/signup");
     return (
         <div className="min-h-screen bg-linear-to-b from-white via-zinc-50 to-zinc-100 dark:from-black dark:via-zinc-950 dark:to-zinc-900 text-zinc-900 dark:text-zinc-100">
             {/* HERO / CTA */}
@@ -24,8 +29,8 @@ function FuturisticAuthHome() {
                             Passwordless, OAuth, and enterprise-grade security — all in one modern authentication platform.
                         </p>
                         <div className="mt-8 flex gap-4">
-                            <Button size="lg" className="rounded-2xl">Get Started</Button>
-                            <Button size="lg" variant="outline" className="rounded-2xl">View Docs</Button>
+                            <Button size="lg" className="rounded-2xl" onClick={getStarted}>Get Started</Button>
+                            <Button size="lg" variant="outline" className="rounded-2xl" onClick={() => navigate("/about")}>Learn More</Button>
                         </div>
                     </motion.div>
 
@@ -96,8 +101,8 @@ function FuturisticAuthHome() {
                         Join developers building safer, faster authentication experiences.
                     </p>
                     <div className="mt-10 flex justify-center gap-4">
-                        <Button size="lg" className="rounded-2xl">Create Free Account</Button>
-                        <Button size="lg" variant="outline" className="rounded-2xl">Contact Sales</Button>
+                        <Button size="lg" className="rounded-2xl" onClick={getStarted}>Create Free Account</Button>
+                        <Button size="lg" variant="outline" className="rounded-2xl" onClick={() => navigate("/about")}>Contact Us</Button>
                     </div>
                 </div>
             </section>
@@ -117,7 +122,7 @@ function FuturisticAuthHome() {
     );
 }
 
-function Feature({ icon: Icon, title, desc }: any) {
+function Feature({ icon: Icon, title, desc }: { icon: LucideIcon; title: string; desc: string }) {
     return (
         <Card className="bg-white/70 dark:bg-zinc-900/60 border-zinc-200 dark:border-white/10 rounded-2xl shadow-lg">
             <CardHeader>
@@ -129,7 +134,7 @@ function Feature({ icon: Icon, title, desc }: any) {
     );
 }
 
-function Step({ index, title, desc }: any) {
+function Step({ index, title, desc }: { index: string; title: string; desc: string }) {
     return (
         <div className="rounded-2xl border border-zinc-200 dark:border-white/10 bg-white/60 dark:bg-zinc-900/40 p-8">
             <div className="text-indigo-400 font-mono text-sm">{index}</div>

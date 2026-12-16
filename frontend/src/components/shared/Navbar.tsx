@@ -1,4 +1,4 @@
-import {NavLink,useNavigate} from "react-router";
+import {Link, NavLink,useNavigate} from "react-router";
 import {Button} from "@/components/ui/button.tsx";
 import logo from "@/assets/logo.png";
 import useAuth from "@/auth/store.ts";
@@ -6,6 +6,7 @@ import useAuth from "@/auth/store.ts";
 function Navbar() {
     const checkLogin = useAuth((state) => state.checkLogin());
     const user = useAuth(state => state.user);
+    const authReady = useAuth(state => state.authReady);
     const logout = useAuth(state => state.logout);
     const navigate = useNavigate();
     return (
@@ -15,7 +16,8 @@ function Navbar() {
                 <img src={logo} alt="Auth App Java logo" className="h-8 w-8 rounded-md"/>
                 <span className="text-base tracking-tight">Auth App Java</span>
             </div>
-            <div className="flex gap-4 items-center">
+            <div className={`flex gap-4 items-center ${authReady ? "" : "invisible"}`}>
+                <Link to="/">Home</Link>
                 {checkLogin ? (
                     <>
                         <NavLink to={"/dashboard/profile"}>{user?.name}</NavLink>
@@ -23,7 +25,6 @@ function Navbar() {
                     </>
                 ) : (
                  <>
-                     <NavLink to="/">Home</NavLink>
                      <NavLink to={"/login"}>
                          <Button size="sm" className="cursor-pointer" variant="outline">
                              Login

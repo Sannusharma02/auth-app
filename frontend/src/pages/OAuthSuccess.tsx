@@ -28,7 +28,7 @@ function OAuthSuccess() {
 
                     toast.success("Login success!!!");
                     navigate("/dashboard");
-                } catch (error){
+                } catch {
                     toast.error("Error while logging in!");
                     navigate("/login");
                 } finally {

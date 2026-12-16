@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Switch } from "@/components/ui/switch";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -43,7 +42,8 @@ export default function UserProfile() {
   };
 
   const handleSave = () => {
-    console.log("Updated profile:", form);
+    // TODO: call your update API and send ONLY { name } (never email / enable)
+    console.log("Updated profile:", { name: form.name });
     console.log("Password update:", password || "unchanged");
 
     setPassword("");
@@ -123,26 +123,12 @@ export default function UserProfile() {
 
                       <div>
                         <Label>Email</Label>
-                        <Input
-                            name="email"
-                            value={form.email}
-                            onChange={handleChange}
-                        />
+                        <Input name="email" value={form.email} disabled />
                       </div>
 
                       <div>
                         <Label>Provider</Label>
                         <Input value={form.provider} disabled />
-                      </div>
-
-                      <div className="flex items-center justify-between border rounded-xl px-4">
-                        <Label>Enabled</Label>
-                        <Switch
-                            checked={form.enable}
-                            onCheckedChange={(v) =>
-                                setForm(prev => ({ ...prev!, enable: v }))
-                            }
-                        />
                       </div>
 
                       <div className="sm:col-span-2">

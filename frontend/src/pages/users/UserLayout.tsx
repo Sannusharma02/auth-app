@@ -1,16 +1,20 @@
 import { Navigate, Outlet } from "react-router";
 import useAuth from "@/auth/store.ts";
+import { Spinner } from "@/components/ui/spinner.tsx";
 
 function UserLayout() {
-    const checkLogin = useAuth((state) => state.checkLogin)
-    if (checkLogin()) {
+    // subscribe to the boolean itself so this re-renders when the session ends
+    const authReady = useAuth((state) => state.authReady);
+    const loggedIn = useAuth((state) => state.checkLogin());
+
+    if (!authReady) {
         return (
-            <div>
-                <Outlet />
+            <div className="p-10 flex justify-center">
+                <Spinner />
             </div>
         );
-    } else return <Navigate to={"/login"} />;
+    }
+    return loggedIn ? <Outlet /> : <Navigate to="/login" replace />;
 }
-
 
 export default UserLayout;

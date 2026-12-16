@@ -10,6 +10,7 @@ import Services from "./pages/Services.tsx";
 import About from "./pages/About.tsx";
 import OAuthSuccess from "./pages/OAuthSuccess.tsx";
 import OAuthFailure from "./pages/OAuthFailure.tsx";
+import GuestLayout from "./pages/GuestLayout.tsx";
 import UserLayout from "./pages/users/UserLayout.tsx";
 import UserHome from "./pages/users/UserHome.tsx";
 import UserProfile from "./pages/users/UserProfile.tsx";
@@ -19,8 +20,10 @@ createRoot(document.getElementById("root")!).render(
     <Routes>
       <Route path="/" element={<RootLayout />}>
         <Route index element={<App />} />
-        <Route path="login" element={<Login />} />
-        <Route path="signup" element={<Signup />} />
+        <Route element={<GuestLayout />}>
+          <Route path="login" element={<Login />} />
+          <Route path="signup" element={<Signup />} />
+        </Route>
         <Route path="services" element={<Services />} />
         <Route path="about" element={<About />} />
         <Route path="dashboard" element={<UserLayout />}>
