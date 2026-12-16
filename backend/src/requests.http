@@ -1,0 +1,10 @@
+POST http://localhost:8083/api/v1/users
+Content-Type: application/json
+
+{
+  "email": "sannu.test@example.com",
+  "name": "Sannu Test",
+  "password": "test123",
+  "image": "https://example.com/avatar.png",
+  "enable": true
+}
