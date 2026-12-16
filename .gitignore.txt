@@ -1,0 +1,33 @@
+# Helper script (personal paths) - not part of the project
+sync-and-push.bat
+
+# Secrets - never commit
+.env
+.env.*
+!.env.example
+Client_Secret/
+client_secret*.json
+Github.txt
+
+# IDE / OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/*.local
+
+# Backend
+backend/target/
+backend/HELP.md
+backend/.mvn/wrapper/maven-wrapper.jar
