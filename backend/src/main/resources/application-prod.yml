@@ -1,2 +1,68 @@
+# development version of configurations
 server:
-  port: 8089
+  port: 8083
+#  port: 8089
+
+#database connections
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password : ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: false
+    show-sql: true
+  security:
+    #    oauth2 config
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            redirect-url: "{baseUrl}/login/oauth2/code/google/{registrationId}"
+            scope:
+              - email
+              - profile
+              - openid
+          github:
+            client-id: ${GITHUB_CLIENT_ID}
+            client-secret: ${GITHUB_CLIENT_SECRET}
+            redirect-url: "{baseUrl}/login/oauth2/code/github/{registrationId}"
+            #            /login/oauth2/code/github
+            scope:
+              - user:email
+              - read:user
+
+# jpa & hibernate configurations
+
+security:
+  jwt:
+    secret: ${JWT_SECRET}
+    issuer: ${JWT_ISSUER:api.substring.com}
+    access-ttl-seconds: ${JWT_ACCESS_TTL_SECONDS:900}
+    refresh-ttl-seconds: ${JWT_REFRESH_TTL_SECONDS:86400}
+    refresh-token-cookie-name: ${JWT_REFRESH_COOKIE_NAME:refresh_token}
+    cookie-secure: ${JWT_COOKIE_SECURE:false}
+    cookie-http-only: ${JWT_COOKIE_HTTP_ONLY:true}
+    cookie-same-site: ${JWT_COOKIE_SAME_SITE:lax}
+    cookie-domain: ${JWT_COOKIE_DOMAIN}
+
+app:
+  cors:
+    front-end-url: ${FRONT_END_URL:http://localhost:5173}
+  auth:
+    frontend:
+      success-redirect: ${FRONT_END_SUCCESS_REDIRECT:http://localhost:5173}/oauth/success}
+      failure-redirect: ${FRONT_E ND_FAILURE_REDIRECT:http://localhost:5173}/oauth/failure}
+  super-admin:
+    email: ${SUPER_ADMIN_EMAIL}
+    name: ${SUPER_ADMIN_NAME}
+    password: ${SUPER_ADMIN_PASSWORD}
+#    api.substring.com  # localhost
