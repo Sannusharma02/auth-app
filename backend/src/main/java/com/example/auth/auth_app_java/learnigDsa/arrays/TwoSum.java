@@ -5,7 +5,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class TwoSum {
-
+// Time complexity:  O(n) - one pass through the array; each HashMap lookup/insert is O(1) on average
+// Space complexity: O(n) - the map can store up to n numbers
     public static int[] twoSum(int[] nums, int target) {
 
         Map<Integer, Integer> map = new HashMap<>();
@@ -18,7 +19,7 @@ public class TwoSum {
         }
         return new int[]{};
     }
-    public static void main() {
+    void main() {
         int[] sum = {2,7,11,15};
         int target = 13;
         int[] result = twoSum(sum, target);
